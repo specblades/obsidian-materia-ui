@@ -1,0 +1,396 @@
+/* ==========================================================================
+   MATERIA UI — Final Fantasy VII Theme for Obsidian (v1.2.0)
+   Based on Materia UI (https://www.materia-ui.com/)
+   - Single unified Latin + Cyrillic RPG pixel font (Determination)
+   - Strict integer scaling (1x / 2x / 3x / 4x) for fonts, sprites & icons
+   - Studio-crafted MIT Pixelarticons v2.4.2 + 9 authentic FF7 sprites
+   ========================================================================== */
+
+/* @settings
+
+name: Materia UI (Final Fantasy VII)
+id: materia-ui-ff7
+settings:
+  - id: materia-window-preset
+    title: Window Color (Config -> Window)
+    description: Classic 1997 FF7 window color presets
+    type: class-select
+    allowEmpty: false
+    default: materia-preset-classic
+    options:
+      - label: Classic Blue (Default)
+        value: materia-preset-classic
+      - label: Mako Green (Midgar Reactor)
+        value: materia-preset-mako
+      - label: Shinra Crimson (Meteor)
+        value: materia-preset-crimson
+      - label: Midgar Amethyst (Cetra)
+        value: materia-preset-amethyst
+      - label: Midnight Dark (Northern Crater)
+        value: materia-preset-midnight
+      - label: Gold Saucer (Gil)
+        value: materia-preset-gold
+
+  - id: materia-editor-font
+    title: Editor Body Font
+    description: Unified JRPG pixel font (LanaPixel EN+RU) or clean system prose
+    type: class-select
+    allowEmpty: false
+    default: materia-font-pixel
+    options:
+      - label: LanaPixel (EN + RU, Pixel-Perfect)
+        value: materia-font-pixel
+      - label: Clean Readable Prose (FF7 Chrome + System Editor)
+        value: materia-font-readable
+
+  - id: materia-font-scale
+    title: Pixel Font Scale (Exact Retina Physical Pixels)
+    description: Auto follows Obsidian Font Size slider (10-15=2x2, 16-21=3x3, 22-30=4x4 phys px on Retina)
+    type: class-select
+    allowEmpty: false
+    default: materia-scale-auto
+    options:
+      - label: Auto — Follow Obsidian Font Size (2x2 / 3x3 / 4x4)
+        value: materia-scale-auto
+      - label: 1x1 Physical (11px CSS — Micro)
+        value: materia-scale-1x
+      - label: 2x2 Physical (22px CSS — Compact)
+        value: materia-scale-2x
+      - label: 3x3 Physical (33px CSS — Medium)
+        value: materia-scale-3x
+      - label: 4x4 Physical (44px CSS — Large)
+        value: materia-scale-4x
+
+  - id: materia-cursor-anim
+    title: Gloved Hand Cursor
+    description: Iconic FF7 pointing hand on hover and active tabs
+    type: class-select
+    allowEmpty: false
+    default: materia-cursor-bob
+    options:
+      - label: Animated Bob (Classic 2-step)
+        value: materia-cursor-bob
+      - label: Static Hand
+        value: materia-cursor-static
+      - label: Hidden
+        value: materia-cursor-off
+
+  - id: materia-icons-off
+    title: Disable Pixel-Art Icons
+    description: Revert to Obsidian default Lucide icons
+    type: class-toggle
+    default: false
+
+  - id: materia-crt-scanlines
+    title: Subtle CRT Scanlines
+    description: Faint PS1 scanline overlay
+    type: class-toggle
+    default: false
+
+*/
+
+/* __FONTS_PLACEHOLDER__ */
+
+@font-face {
+  font-family: "MateriaEmoji";
+  src: local("Apple Color Emoji"), local("Segoe UI Emoji"), local("Noto Color Emoji");
+  size-adjust: 46%;
+}
+:root,
+body,
+.theme-dark,
+.theme-light {
+  --mako-ground: #000000;
+  --mako-win-tl: #0000b0;
+  --mako-win-tr: #000080;
+  --mako-win-bl: #000050;
+  --mako-win-br: #000020;
+
+  --mako-border-outer: #101016;
+  --mako-border-slope: #7e808a;
+  --mako-border-light: #eceef2;
+  --mako-border-mid: #989aa8;
+  --mako-border-inner: #44466c;
+  --mako-border-shadow: #181a48;
+  --mako-radius: 6px;
+
+  /* ONE single unified EN + RU JRPG pixel font (LanaPixel, 11px native grid -> 22/33/44px) */
+  --mako-font: "LanaPixel", "MateriaEmoji", monospace;
+  --mako-font-pixel: "LanaPixel", "MateriaEmoji", monospace;
+  --mako-font-num: "Mako Num", "LanaPixel", "MateriaEmoji", monospace;
+  --mako-font-readable: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --mako-text-shadow: 2px 2px 0 #000000;
+  --mako-text-shadow-sm: 1px 1px 0 #000000;
+
+  --mako-ink: #f0f0f4;
+  --mako-ink-label: #38c8e8;
+  --mako-ink-label-hi: #7cf4ff;
+  --mako-ink-muted: #8e92b4;
+  --mako-ink-faint: #646888;
+  --mako-ink-yellow: #f0e442;
+  --mako-ink-red: #e83838;
+  --mako-ink-green: #5ce46c;
+  --mako-ink-purple: #c88cff;
+
+  --mako-mp-start: #20cc7c;
+  --mako-mp-mid: #5cecb0;
+  --mako-mp-end: #b8fcf4;
+  --mako-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --mako-window-bg: linear-gradient(
+    145deg,
+    var(--mako-win-tl) 0%,
+    var(--mako-win-tr) 36%,
+    var(--mako-win-bl) 72%,
+    var(--mako-win-br) 100%
+  );
+
+  --mako-window-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    inset 0 0 0 3px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer);
+
+  --mako-window-shadow-float:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    inset 0 0 0 3px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer),
+    0 6px 16px rgba(0, 0, 0, 0.85);
+
+  /* __SPRITES_PLACEHOLDER__ */
+  /* __ICONS_PLACEHOLDER__ */
+}
+
+body.materia-preset-mako     { --mako-win-tl: #007458; --mako-win-tr: #005442; --mako-win-bl: #003428; --mako-win-br: #001812; --mako-border-inner: #2c6458; --mako-border-shadow: #10322a; }
+body.materia-preset-crimson  { --mako-win-tl: #941628; --mako-win-tr: #6e1020; --mako-win-bl: #440814; --mako-win-br: #20040a; --mako-border-inner: #6e3040; --mako-border-shadow: #38101c; }
+body.materia-preset-amethyst { --mako-win-tl: #5c1c94; --mako-win-tr: #421270; --mako-win-bl: #280a48; --mako-win-br: #120424; --mako-border-inner: #523878; --mako-border-shadow: #241440; }
+body.materia-preset-midnight { --mako-win-tl: #242636; --mako-win-tr: #181a26; --mako-win-bl: #10121c; --mako-win-br: #06070c; --mako-border-inner: #3c3e54; --mako-border-shadow: #141622; }
+body.materia-preset-gold     { --mako-win-tl: #8a6410; --mako-win-tr: #684a0c; --mako-win-bl: #402c06; --mako-win-br: #1e1402; --mako-border-inner: #70582c; --mako-border-shadow: #34260c; }
+
+body, .theme-dark, .theme-light {
+  color-scheme: dark;
+  --background-primary: transparent;
+  --background-primary-alt: rgba(8, 10, 28, 0.55);
+  --background-secondary: transparent;
+  --background-secondary-alt: #000000;
+  --background-modifier-hover: rgba(255, 255, 255, 0.1);
+  --background-modifier-active-hover: rgba(56, 200, 232, 0.18);
+  --background-modifier-border: rgba(236, 238, 242, 0.28);
+  --background-modifier-border-hover: rgba(236, 238, 242, 0.55);
+  --background-modifier-border-focus: var(--mako-ink-label);
+  --background-modifier-form-field: rgba(8, 10, 28, 0.45);
+  --background-modifier-cover: rgba(0, 0, 0, 0.72);
+  --background-modifier-error: var(--mako-ink-red);
+  --background-modifier-success: var(--mako-ink-green);
+
+  --text-normal: var(--mako-ink);
+  --text-muted: var(--mako-ink-muted);
+  --text-faint: var(--mako-ink-faint);
+  --text-accent: var(--mako-ink-label);
+  --text-accent-hover: var(--mako-ink-label-hi);
+  --text-on-accent: #000000;
+  --text-error: var(--mako-ink-red);
+  --text-warning: var(--mako-ink-yellow);
+  --text-success: var(--mako-ink-green);
+  --text-selection: rgba(56, 200, 232, 0.34);
+  --text-highlight-bg: rgba(240, 228, 66, 0.28);
+
+  --interactive-normal: rgba(16, 20, 64, 0.75);
+  --interactive-hover: rgba(56, 200, 232, 0.22);
+  --interactive-accent: var(--mako-ink-label);
+  --interactive-accent-hover: var(--mako-ink-label-hi);
+
+  --font-interface-theme: var(--mako-font);
+  --font-text-theme: var(--mako-font);
+  --font-monospace-theme: var(--mako-font);
+  --font-interface: var(--mako-font);
+  --font-text: var(--mako-font);
+  --font-monospace: var(--mako-font);
+
+  /* Strict integer pixel multiples of LanaPixel 11px grid (ONLY 1x/2x/3x/4x — ZERO fractional sizes!) */
+  --mako-px-1: 11px;
+  --mako-px-2: 22px;
+  --mako-px-3: 33px;
+  --mako-px-4: 44px;
+  --mako-body-size: var(--mako-px-2);
+  --mako-heading-size: var(--mako-px-3);
+
+  --font-smallest: var(--mako-px-1);
+  --font-smaller: var(--mako-px-2);
+  --font-small: var(--mako-px-2);
+  --font-ui-smaller: var(--mako-px-2);
+  --font-ui-small: var(--mako-px-2);
+  --font-ui-medium: var(--mako-px-2);
+  --font-ui-large: var(--mako-px-3);
+  --font-text-size: 22px;
+  --code-size: var(--mako-body-size);
+  --nav-item-size: var(--mako-px-2);
+  --tab-font-size: var(--mako-px-2);
+  --file-header-font-size: var(--mako-px-2);
+  --tag-size: var(--mako-body-size);
+  --metadata-label-font-size: var(--mako-body-size);
+  --metadata-input-font-size: var(--mako-body-size);
+  --footnote-size: var(--mako-px-2);
+  --blockquote-font-size: var(--mako-body-size);
+  --callout-title-size: var(--mako-body-size);
+  --inline-title-size: var(--mako-heading-size);
+  --line-height-normal: 0.68;
+  --line-height-tight: 0.62;
+  --list-indent: 26px;
+  --list-indent-editing: 12px;
+  --list-spacing: 2px;
+  --p-spacing: 10px;
+
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 6px;
+  --divider-width: 0px;
+  --divider-color: transparent;
+  --ribbon-background: transparent;
+  --titlebar-background: #000000;
+  --titlebar-background-focused: #000000;
+  --tab-container-background: transparent;
+  --tab-background-active: transparent;
+  --tab-text-color: var(--mako-ink-muted);
+  --tab-text-color-active: var(--mako-ink);
+  --tab-text-color-focused: var(--mako-ink);
+  --tab-text-color-focused-active: var(--mako-ink);
+  --tab-text-color-focused-active-current: var(--mako-ink);
+  --tab-outline-width: 0px;
+  --tab-curve: 0px;
+
+  --icon-color: var(--mako-ink);
+  --icon-color-hover: var(--mako-ink-label-hi);
+  --icon-color-focused: var(--mako-ink-label);
+  --icon-color-active: var(--mako-ink-yellow);
+
+  --h1-color: var(--mako-ink-label-hi);
+  --h2-color: var(--mako-ink-label);
+  --h3-color: var(--mako-ink-yellow);
+  --h4-color: var(--mako-ink-green);
+  --h5-color: var(--mako-ink-purple);
+  --h6-color: var(--mako-ink);
+  --h1-size: var(--mako-heading-size);
+  --h2-size: var(--mako-heading-size);
+  --h3-size: var(--mako-body-size);
+  --h4-size: var(--mako-body-size);
+  --h5-size: var(--mako-body-size);
+  --h6-size: var(--mako-body-size);
+  --h1-weight: 400; --h2-weight: 400; --h3-weight: 400; --h4-weight: 400; --h5-weight: 400; --h6-weight: 400;
+
+  --link-color: var(--mako-ink-label);
+  --link-color-hover: var(--mako-ink-label-hi);
+  --link-external-color: var(--mako-ink-green);
+  --link-external-color-hover: #98ff9c;
+  --link-unresolved-color: var(--mako-ink-muted);
+  --link-decoration: underline;
+  --link-decoration-thickness: 2px;
+
+  --code-normal: #b8fcf4;
+  --code-background: rgba(6, 8, 24, 0.82);
+  --checkbox-size: 20px;
+  --checkbox-radius: 0px;
+
+  --graph-line: rgba(56, 200, 232, 0.35);
+  --graph-node: #38c8e8;
+  --graph-node-unresolved: #72748c;
+  --graph-node-focused: #f0e442;
+  --graph-node-tag: #5ce46c;
+  --graph-node-attachment: #c88cff;
+  --graph-text: #f0f0f4;
+}
+
+/* Zoom-independent physical-pixel scaling on Retina 2x (unitsPerEm=2200, 1 font px = 100u): */
+/* Compensates Obsidian UI Zoom (60%-150% & Cmd+/-/+) via dppx so fonts stay exact 1x1/2x2/3x3/4x4 physical px! */
+:root { --mako-zoom-inv: 1; }
+@media (min-resolution: 1.05dppx) { :root { --mako-zoom-inv: 1.818182; } } /* 55% */
+@media (min-resolution: 1.15dppx) { :root { --mako-zoom-inv: 1.666667; } } /* 60% */
+@media (min-resolution: 1.225dppx) { :root { --mako-zoom-inv: 1.6; } }     /* 62.5% / Win 125% */
+@media (min-resolution: 1.275dppx) { :root { --mako-zoom-inv: 1.538462; } }/* 65% */
+@media (min-resolution: 1.32dppx) { :root { --mako-zoom-inv: 1.5; } }      /* 67% */
+@media (min-resolution: 1.365dppx) { :root { --mako-zoom-inv: 1.44; } }    /* 69.4% (Cmd-- x2) */
+@media (min-resolution: 1.395dppx) { :root { --mako-zoom-inv: 1.428571; } }/* 70% */
+@media (min-resolution: 1.45dppx) { :root { --mako-zoom-inv: 1.333333; } } /* 75% / Win 150% */
+@media (min-resolution: 1.55dppx) { :root { --mako-zoom-inv: 1.25; } }     /* 80% */
+@media (min-resolution: 1.635dppx) { :root { --mako-zoom-inv: 1.2; } }     /* 83.3% (Cmd-- x1) */
+@media (min-resolution: 1.685dppx) { :root { --mako-zoom-inv: 1.176471; } }/* 85% */
+@media (min-resolution: 1.75dppx) { :root { --mako-zoom-inv: 1.111111; } } /* 90% */
+@media (min-resolution: 1.85dppx) { :root { --mako-zoom-inv: 1.052632; } } /* 95% */
+@media (min-resolution: 1.95dppx) { :root { --mako-zoom-inv: 1; } }        /* 100% */
+@media (min-resolution: 2.05dppx) { :root { --mako-zoom-inv: 0.952381; } } /* 105% */
+@media (min-resolution: 2.15dppx) { :root { --mako-zoom-inv: 0.909091; } } /* 110% */
+@media (min-resolution: 2.25dppx) { :root { --mako-zoom-inv: 0.869565; } } /* 115% */
+@media (min-resolution: 2.35dppx) { :root { --mako-zoom-inv: 0.833333; } } /* 120% (Cmd++ x1) */
+@media (min-resolution: 2.45dppx) { :root { --mako-zoom-inv: 0.8; } }      /* 125% */
+@media (min-resolution: 2.55dppx) { :root { --mako-zoom-inv: 0.769231; } } /* 130% */
+@media (min-resolution: 2.65dppx) { :root { --mako-zoom-inv: 0.740741; } } /* 135% */
+@media (min-resolution: 2.75dppx) { :root { --mako-zoom-inv: 0.714286; } } /* 140% */
+@media (min-resolution: 2.85dppx) { :root { --mako-zoom-inv: 0.694444; } } /* 144% (Cmd++ x2) */
+@media (min-resolution: 2.95dppx) { :root { --mako-zoom-inv: 0.666667; } } /* 150% */
+body:not(.materia-font-readable) .workspace,
+body:not(.materia-font-readable) .modal-container,
+body:not(.materia-font-readable) .menu,
+body:not(.materia-font-readable) .suggestion-container,
+body:not(.materia-font-readable) .popover,
+body:not(.materia-font-readable) .notice,
+body:not(.materia-font-readable) .tooltip {
+  --mako-base-px: clamp(22px, round(nearest, calc(var(--font-text-size, 17px) * 1.75), 11px), 44px);
+  --mako-body-size: calc(var(--mako-base-px) * var(--mako-zoom-inv, 1));
+  --mako-heading-size: calc(clamp(33px, calc(var(--mako-base-px) + 11px), 44px) * var(--mako-zoom-inv, 1));
+  --inline-title-size: var(--mako-heading-size);
+  --h1-size: var(--mako-heading-size);
+  --h2-size: var(--mako-heading-size);
+  --h3-size: var(--mako-body-size);
+  --h4-size: var(--mako-body-size);
+  --h5-size: var(--mako-body-size);
+  --h6-size: var(--mako-body-size);
+  --font-ui-smaller: var(--mako-body-size);
+  --font-ui-small: var(--mako-body-size);
+  --font-ui-medium: var(--mako-body-size);
+  --font-ui-large: var(--mako-heading-size);
+  --font-smallest: var(--mako-body-size);
+  --font-smaller: var(--mako-body-size);
+  --font-small: var(--mako-body-size);
+  font-size: var(--mako-body-size);
+}
+body.materia-scale-1x .workspace, body.materia-scale-1x .modal-container, body.materia-scale-1x .menu, body.materia-scale-1x .suggestion-container, body.materia-scale-1x .popover, body.materia-scale-1x .notice, body.materia-scale-1x .tooltip { --mako-body-size: calc(11px * var(--mako-zoom-inv, 1)); --mako-heading-size: calc(22px * var(--mako-zoom-inv, 1)); }
+body.materia-scale-2x .workspace, body.materia-scale-2x .modal-container, body.materia-scale-2x .menu, body.materia-scale-2x .suggestion-container, body.materia-scale-2x .popover, body.materia-scale-2x .notice, body.materia-scale-2x .tooltip { --mako-body-size: calc(22px * var(--mako-zoom-inv, 1)); --mako-heading-size: calc(33px * var(--mako-zoom-inv, 1)); }
+body.materia-scale-3x .workspace, body.materia-scale-3x .modal-container, body.materia-scale-3x .menu, body.materia-scale-3x .suggestion-container, body.materia-scale-3x .popover, body.materia-scale-3x .notice, body.materia-scale-3x .tooltip { --mako-body-size: calc(33px * var(--mako-zoom-inv, 1)); --mako-heading-size: calc(44px * var(--mako-zoom-inv, 1)); }
+body.materia-scale-4x .workspace, body.materia-scale-4x .modal-container, body.materia-scale-4x .menu, body.materia-scale-4x .suggestion-container, body.materia-scale-4x .popover, body.materia-scale-4x .notice, body.materia-scale-4x .tooltip { --mako-body-size: calc(44px * var(--mako-zoom-inv, 1)); --mako-heading-size: calc(44px * var(--mako-zoom-inv, 1)); }
+
+body:not(.materia-font-readable) {
+  --font-interface-override: var(--mako-font) !important;
+  --font-text-override: var(--mako-font) !important;
+  font-family: var(--mako-font) !important;
+  -webkit-font-smoothing: none !important;
+  font-smooth: never !important;
+  text-rendering: optimizeSpeed !important;
+}
+/* Prevent Obsidian's relative 0.85em/0.9em/1.1em multipliers from creating fractional mixels */
+body:not(.materia-font-readable) .markdown-source-view.mod-cm6 .cm-scroller,
+body:not(.materia-font-readable) .markdown-preview-view {
+  font-size: var(--mako-body-size) !important;
+}
+body:not(.materia-font-readable) code,
+body:not(.materia-font-readable) pre,
+body:not(.materia-font-readable) .cm-inline-code,
+body:not(.materia-font-readable) .cm-hmd-codeblock,
+body:not(.materia-font-readable) .nav-file-tag,
+body:not(.materia-font-readable) .tree-item-flair,
+body:not(.materia-font-readable) .metadata-container {
+  font-size: var(--mako-body-size) !important;
+}
+
+body.materia-font-readable {
+  --font-interface-override: var(--mako-font) !important;
+  --font-text-override: var(--mako-font-readable) !important;
+  --font-text-size: 16px;
+  --line-height-normal: 1.62;
+}
+body.materia-font-readable .markdown-source-view,
+body.materia-font-readable .markdown-reading-view {
+  font-family: var(--mako-font-readable) !important;
+}

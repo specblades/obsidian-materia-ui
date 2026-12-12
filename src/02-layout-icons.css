@@ -1,0 +1,562 @@
+/* --------------------------------------------------------------------------
+   WORKSPACE CANVAS, WINDOWS, RESIZE HANDLES & HEADER DIVIDER
+   -------------------------------------------------------------------------- */
+body {
+  background-color: var(--mako-ground) !important;
+  color: var(--mako-ink);
+}
+
+.app-container, .horizontal-main-container, .workspace, .workspace-split, .workspace-tabs, .workspace-leaf {
+  background-color: transparent !important;
+}
+.app-container, .titlebar {
+  background-color: var(--mako-ground) !important;
+  border-bottom: none !important;
+}
+
+body.materia-crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,0.12) 2px 4px);
+}
+
+.workspace { padding: 6px !important; gap: 6px !important; }
+.workspace-split.mod-vertical, .workspace-split.mod-horizontal { gap: 6px !important; }
+.workspace-split.mod-left-split, .workspace-split.mod-right-split, .workspace-split.mod-root { padding: 0 !important; margin: 0 !important; }
+
+.workspace-ribbon.mod-left,
+.workspace-sidedock-vault-profile,
+.workspace-split.mod-left-split > .workspace-tabs,
+.workspace-split.mod-right-split > .workspace-tabs,
+.workspace-split.mod-root .workspace-tabs,
+.status-bar {
+  background: var(--mako-window-bg) !important;
+  border: 2px solid var(--mako-border-light) !important;
+  border-radius: var(--mako-radius) !important;
+  box-shadow: var(--mako-window-shadow) !important;
+  background-clip: border-box !important;
+}
+
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover, .tooltip, .notice {
+  background: var(--mako-window-bg) !important;
+  border: 2px solid var(--mako-border-light) !important;
+  border-radius: var(--mako-radius) !important;
+  box-shadow: var(--mako-window-shadow-float) !important;
+  background-clip: border-box !important;
+}
+
+.workspace-ribbon.mod-left { margin: 0; padding: 10px 4px; width: 46px !important; flex-basis: 46px !important; align-items: center; gap: 8px; }
+.workspace-ribbon.mod-left.is-collapsed { display: none; }
+.workspace-split.mod-left-split > .workspace-tabs,
+.workspace-split.mod-right-split > .workspace-tabs,
+.workspace-split.mod-root .workspace-tabs { margin: 0 !important; }
+.workspace-leaf-content { background: transparent !important; }
+
+/* Resize handle placed squarely inside the black gap — NEVER overlapping the scrollbar! */
+.workspace-leaf-resize-handle {
+  background-color: transparent !important;
+  border: none !important;
+  width: 8px !important;
+  z-index: 20 !important;
+}
+.workspace-split.mod-left-split > .workspace-leaf-resize-handle { right: -9px !important; }
+.workspace-split.mod-right-split > .workspace-leaf-resize-handle { left: -9px !important; }
+.workspace-leaf-resize-handle:hover,
+.workspace-leaf-resize-handle:active { background-color: rgba(56, 200, 232, 0.45) !important; }
+
+/* --------------------------------------------------------------------------
+   HEADER BAR, BRIGHT SILVER DIVIDER, TABS & SIDEBAR TOGGLES
+   -------------------------------------------------------------------------- */
+@keyframes mako-cursor-bob {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+.workspace-tab-header-container {
+  background: transparent !important;
+  /* Crisp bright silver metallic divider matching the window bevel (NOT dark!) */
+  border-bottom: 2px solid var(--mako-border-light) !important;
+  box-shadow: 0 1px 0 var(--mako-border-inner) !important;
+  padding: 0 8px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mod-macos.is-hidden-frameless .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-left: calc(var(--frame-left-space, 72px) + 6px) !important;
+}
+.mod-macos.is-hidden-frameless .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: 48px !important;
+}
+
+/* Perfectly centered Left & Right Sidebar Toggle Buttons (vertical + horizontal) */
+.sidebar-toggle-button,
+.sidebar-toggle-button.mod-left,
+.sidebar-toggle-button.mod-right {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 32px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.sidebar-toggle-button.mod-left { margin-left: auto !important; margin-right: 2px !important; }
+.sidebar-toggle-button.mod-right { position: absolute !important; top: 2px !important; right: 8px !important; }
+
+.workspace-tab-header-container-inner {
+  gap: 6px;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+.workspace-tab-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative;
+  color: var(--mako-ink-muted);
+}
+.mod-left-split .workspace-tab-header-container-inner { gap: 2px !important; }
+.mod-left-split .workspace-tab-header { padding: 0 5px !important; min-width: 0 !important; }
+.mod-left-split .workspace-tab-header-inner { padding: 0 !important; }
+.sidebar-toggle-button.mod-left { width: 26px !important; }
+
+.workspace-tab-header::before,
+.workspace-tab-header::after {
+  content: none !important;
+  display: none !important;
+}
+
+.workspace-tab-header-inner {
+  padding: 0 !important;
+  border: none !important;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.workspace-tab-header-inner-title {
+  font-family: var(--mako-font);
+  font-size: var(--mako-body-size) !important;
+  line-height: 1;
+  text-shadow: var(--mako-text-shadow-sm);
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}
+
+/* Symmetric active tab highlight pill with guaranteed readable width */
+.workspace-tab-header.is-active {
+  color: var(--mako-ink) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+.workspace-split.mod-root .workspace-tab-header.is-active,
+.workspace-split.mod-root .workspace-tab-header:has(.mod-pinned) {
+  container-type: normal !important;
+  flex: 0 0 auto !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 180px !important;
+  padding: 0 10px !important;
+}
+.workspace-split.mod-root .workspace-tab-header.is-active + .workspace-tab-header {
+  border-left: 1px solid rgba(236, 238, 242, 0.75) !important;
+  border-radius: 0 !important;
+}
+.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner,
+.workspace-split.mod-root .workspace-tab-header:has(.mod-pinned) .workspace-tab-header-inner {
+  position: static !important;
+  contain: none !important;
+  width: fit-content !important;
+  flex: 0 0 auto !important;
+}
+.workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  contain: none !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  max-width: 100px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: var(--mako-ink-label-hi) !important;
+}
+
+/* Native 35x22 bright white FF7 gloved hand inside active root tab */
+body:not(.materia-cursor-off) .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "" !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+  width: 35px !important;
+  height: 22px !important;
+  background: transparent var(--mako-cursor-url) center / 35px 22px no-repeat !important;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body:not(.materia-cursor-static):not(.materia-cursor-off) .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  animation: 0.8s steps(2, end) infinite mako-cursor-bob;
+}
+
+.view-header {
+  background: rgba(0, 0, 24, 0.22) !important;
+  border-bottom: 1px solid rgba(236, 238, 242, 0.35) !important;
+  padding: 0 12px !important;
+  height: 36px !important;
+  align-items: center !important;
+}
+.view-header-title-parent, .view-header-breadcrumb, .view-header-title {
+  font-family: var(--mako-font);
+  font-size: var(--mako-body-size) !important;
+  text-shadow: var(--mako-text-shadow-sm);
+}
+.view-header-title-parent, .view-header-breadcrumb { color: var(--mako-ink-muted); }
+.view-header-breadcrumb-separator { color: var(--mako-ink-label); }
+.view-header-title { color: var(--mako-ink); }
+
+/* --------------------------------------------------------------------------
+   FILE EXPLORER: HOVER-ONLY RIGHT SHIFT (RETURNS CLEANLY ON MOUSE LEAVE!)
+   -------------------------------------------------------------------------- */
+.nav-header {
+  padding: 6px 10px !important;
+  border-bottom: 1px solid rgba(236, 238, 242, 0.35);
+}
+.nav-buttons-container { gap: 2px !important; justify-content: center; align-items: center; }
+.nav-action-button { padding: 3px 5px !important; margin: 0 !important; }
+.nav-files-container { padding: 6px 6px 12px 4px !important; }
+
+.tree-item-self {
+  font-family: var(--mako-font);
+  font-size: var(--mako-body-size) !important;
+  line-height: 0.72 !important;
+  padding: 3px 8px 3px 8px !important;
+  padding-inline-start: 8px !important;
+  margin: 0 !important;
+  margin-inline-start: 0 !important;
+  border-radius: 3px;
+  position: relative;
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow-sm);
+  align-items: center;
+}
+.nav-folder-title { color: var(--mako-ink-label); }
+.tree-item-self.is-active {
+  background-color: rgba(56, 200, 232, 0.18) !important;
+  color: var(--mako-ink-yellow) !important;
+}
+
+/* Smooth GPU translateX on inner icon+label ONLY (NEVER touch padding-left — Obsidian JS reads it for child indent!) */
+.tree-item-self > .tree-item-icon,
+.tree-item-self > .tree-item-inner {
+  transition: transform 0.12s var(--mako-ease);
+}
+.tree-item-self:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--mako-ink-label-hi) !important;
+}
+.tree-item-self:hover > .tree-item-icon,
+.tree-item-self:hover > .tree-item-inner,
+.nav-file-title.is-active > .tree-item-icon,
+.nav-file-title.is-active > .tree-item-inner {
+  transform: translateX(34px) !important;
+}
+/* Nested items are already indented inside full-width hover bar — only nudge slightly so hand touches icon! */
+.nav-folder:not(.mod-root) > .nav-folder-children .tree-item-self:hover > .tree-item-icon,
+.nav-folder:not(.mod-root) > .nav-folder-children .tree-item-self:hover > .tree-item-inner,
+.nav-folder:not(.mod-root) > .nav-folder-children .nav-file-title.is-active > .tree-item-icon,
+.nav-folder:not(.mod-root) > .nav-folder-children .nav-file-title.is-active > .tree-item-inner {
+  transform: translateX(14px) !important;
+}
+body:not(.materia-cursor-off) .tree-item-self:hover::before,
+body:not(.materia-cursor-off) .nav-file-title.is-active::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 35px;
+  height: 22px;
+  margin-top: -11px;
+  background: transparent var(--mako-cursor-url) center / 35px 22px no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none !important;
+  will-change: transform;
+  z-index: 6;
+}
+body:not(.materia-cursor-static):not(.materia-cursor-off) .tree-item-self:hover::before,
+body:not(.materia-cursor-static):not(.materia-cursor-off) .nav-file-title.is-active::before {
+  animation: 0.8s steps(2, end) infinite mako-cursor-bob;
+}
+
+.nav-folder.mod-root > .nav-folder-children {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  border-left: none !important;
+}
+.nav-folder:not(.mod-root) > .nav-folder-children {
+  border-left: none !important;
+  margin-left: 16px !important;
+  padding-left: 4px !important;
+}
+
+/* --------------------------------------------------------------------------
+   REAL 1997 FF7 WINDOW.BIN SPRITES (EXACT 1x NATIVE PIXELS — ZERO SCALING!)
+   -------------------------------------------------------------------------- */
+body:not(.materia-icons-off) .nav-folder-title .collapse-icon {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 6px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: static !important;
+}
+body:not(.materia-icons-off) .nav-folder-title:not(:hover) .collapse-icon {
+  transform: none !important;
+}
+body:not(.materia-icons-off) .nav-folder-title .collapse-icon svg { display: none !important; }
+body:not(.materia-icons-off) .nav-folder-title .collapse-icon::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--mako-ico-folder-open) center / auto no-repeat;
+  image-rendering: pixelated;
+}
+body:not(.materia-icons-off) .nav-folder.is-collapsed > .nav-folder-title .collapse-icon::after {
+  background-image: var(--mako-ico-folder);
+}
+
+body:not(.materia-icons-off) .nav-file-title-content { display: inline-flex; align-items: center; gap: 7px; }
+body:not(.materia-icons-off) .nav-file-title-content::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--mako-ico-file) center / auto no-repeat;
+  image-rendering: pixelated;
+}
+body:not(.materia-icons-off) .nav-file-title[data-path$=".canvas"] .nav-file-title-content::before { background-image: var(--mako-ico-grid); }
+
+/* Sidebar Tab Icons (exact 1x native 16x16 FF7 sprites!) */
+body:not(.materia-icons-off) .workspace-tab-header[data-type] .workspace-tab-header-inner-icon svg { display: none !important; }
+body:not(.materia-icons-off) .workspace-tab-header[data-type] .workspace-tab-header-inner-icon::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--mako-ico-file) center / auto no-repeat;
+  image-rendering: pixelated;
+}
+body:not(.materia-icons-off) .workspace-tab-header[data-type="file-explorer"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-folder-open); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="search"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-search); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="bookmarks"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-star); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="tag"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-tag); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="outline"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-list); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="backlink"] .workspace-tab-header-inner-icon::after,
+body:not(.materia-icons-off) .workspace-tab-header[data-type="outgoing-link"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-link); }
+body:not(.materia-icons-off) .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-icon::after,
+body:not(.materia-icons-off) .workspace-tab-header[data-type="localgraph"] .workspace-tab-header-inner-icon::after { background-image: var(--mako-ico-graph); }
+
+/* Toolbar, View Header, Tab Controls, Ribbon & Sidebar Toggles (exact 24x24 1:1 native!) */
+body:not(.materia-icons-off) .sidebar-toggle-button .clickable-icon svg,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon svg,
+body:not(.materia-icons-off) .view-header .clickable-icon svg,
+body:not(.materia-icons-off) .workspace-tab-header-new-tab .clickable-icon svg,
+body:not(.materia-icons-off) .workspace-tab-header-tab-list .clickable-icon svg,
+body:not(.materia-icons-off) .workspace-tab-header-status-icon svg.lucide-pin,
+body:not(.materia-icons-off) .side-dock-ribbon-action svg {
+  display: none !important;
+}
+
+body:not(.materia-icons-off) .sidebar-toggle-button .clickable-icon::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon::after,
+body:not(.materia-icons-off) .view-header .clickable-icon::after,
+body:not(.materia-icons-off) .workspace-tab-header-new-tab .clickable-icon::after,
+body:not(.materia-icons-off) .workspace-tab-header-tab-list .clickable-icon::after,
+body:not(.materia-icons-off) .side-dock-ribbon-action::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+body:not(.materia-icons-off) .workspace-tab-header-status-icon::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--mako-ico-pin) center / auto no-repeat;
+  image-rendering: pixelated;
+}
+
+body:not(.materia-icons-off) .sidebar-toggle-button .clickable-icon::after { background-image: var(--mako-ico-sidebar); }
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-edit)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-square-pen)::after { background-image: var(--mako-ico-new-note); }
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-folder-plus)::after { background-image: var(--mako-ico-folder-plus); }
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-arrow-up-narrow-wide)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-arrow-down-wide-narrow)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-arrow-up-wide-narrow)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-arrow-down-narrow-wide)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-arrow-up-down)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-sort-asc)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-sort-desc)::after { background-image: var(--mako-ico-sort); }
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-gallery-vertical)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-crosshair)::after { background-image: var(--mako-ico-auto-reveal); }
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-chevrons-down-up)::after,
+body:not(.materia-icons-off) .nav-buttons-container .clickable-icon:has(svg.lucide-chevrons-up-down)::after { background-image: var(--mako-ico-collapse-all); }
+
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-arrow-left)::after { background-image: var(--mako-ico-arrow-left); }
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-arrow-right)::after { background-image: var(--mako-ico-arrow-right); }
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-book-open)::after { background-image: var(--mako-ico-book); }
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-edit-3)::after,
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-pencil)::after { background-image: var(--mako-ico-new-note); }
+body:not(.materia-icons-off) .view-header .clickable-icon:has(svg.lucide-more-vertical)::after { background-image: var(--mako-ico-more); }
+
+body:not(.materia-icons-off) .workspace-tab-header-new-tab .clickable-icon::after { background-image: var(--mako-ico-plus); }
+body:not(.materia-icons-off) .workspace-tab-header-tab-list .clickable-icon::after { background-image: var(--mako-ico-caret-down); }
+
+body:not(.materia-icons-off) .side-dock-ribbon-action::after { background-image: var(--mako-ico-star); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-folder-closed)::after { background-image: var(--mako-ico-compass); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-git-fork)::after { background-image: var(--mako-ico-graph); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-layout-dashboard)::after { background-image: var(--mako-ico-grid); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-calendar)::after,
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-calendar-days)::after { background-image: var(--mako-ico-calendar); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-copy)::after { background-image: var(--mako-ico-copy); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-terminal)::after { background-image: var(--mako-ico-terminal); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-search)::after { background-image: var(--mako-ico-search); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-settings)::after { background-image: var(--mako-ico-settings); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-help-circle)::after { background-image: var(--mako-ico-help); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-vault)::after { background-image: var(--mako-ico-vault); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-file-edit)::after,
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-pencil)::after { background-image: var(--mako-ico-new-note); }
+body:not(.materia-icons-off) .side-dock-ribbon-action:has(svg.lucide-bookmark)::after { background-image: var(--mako-ico-bookmark); }
+
+/* Context Menu Icons (.menu-item-icon) — full Dissidia 012 PSP coverage! */
+body:not(.materia-icons-off) .menu-item-icon {
+  width: 18px !important;
+  height: 18px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+body:not(.materia-icons-off) .menu-item-icon svg { display: none !important; }
+body:not(.materia-icons-off) .menu-item-icon::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--mako-ico-orb-gold) center / auto no-repeat;
+  image-rendering: pixelated;
+}
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-x)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-x-circle)::after { background-image: var(--mako-ico-close); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-pin)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-pin-off)::after { background-image: var(--mako-ico-pin); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-link)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-link-2)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-links-coming-in)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-links-going-out)::after { background-image: var(--mako-ico-link); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-book-open)::after { background-image: var(--mako-ico-book); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-code)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-code-2)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-terminal)::after { background-image: var(--mako-ico-terminal); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-separator-vertical)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-separator-horizontal)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-columns)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-rows)::after { background-image: var(--mako-ico-split); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-picture-in-picture-2)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-app-window)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-external-link)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-arrow-up-right)::after { background-image: var(--mako-ico-window); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-pencil)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-edit)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-edit-3)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-square-pen)::after { background-image: var(--mako-ico-edit); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-folder)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-folder-input)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-folder-tree)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-folder-open)::after { background-image: var(--mako-ico-folder-open); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-folder-plus)::after { background-image: var(--mako-ico-folder-plus); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-file-plus)::after { background-image: var(--mako-ico-new-note); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-bookmark)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-star)::after { background-image: var(--mako-ico-bookmark); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-trash)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-trash-2)::after { background-image: var(--mako-ico-trash); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-copy)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-files)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-check)::after { background-image: var(--mako-ico-copy); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-search)::after { background-image: var(--mako-ico-search); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-git-merge)::after,
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-git-fork)::after { background-image: var(--mako-ico-graph); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-settings)::after { background-image: var(--mako-ico-settings); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-calendar)::after { background-image: var(--mako-ico-calendar); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-tag)::after { background-image: var(--mako-ico-tag); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-list)::after { background-image: var(--mako-ico-list); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-refresh-cw)::after { background-image: var(--mako-ico-auto-reveal); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-help-circle)::after { background-image: var(--mako-ico-help); }
+body:not(.materia-icons-off) .menu-item-icon:has(svg.lucide-chevron-right)::after { background-image: var(--mako-ico-arrow-right); }
+
+/* Bookmarks panel: Dissidia golden feather quill for files, FF4 chests for bookmark groups */
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="bookmarks"] .tree-item-icon svg { display: none !important; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="bookmarks"] .tree-item-icon::after { content: ""; display: inline-block; width: 18px; height: 18px; background: var(--mako-ico-file) center / 18px 18px no-repeat; image-rendering: pixelated; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="bookmarks"] .tree-item-icon.collapse-icon::after { background-image: var(--mako-ico-folder-open); }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="bookmarks"] .tree-item.is-collapsed > .tree-item-self .tree-item-icon.collapse-icon::after { background-image: var(--mako-ico-folder); }
+
+/* Search panel & Search suggestions: Dissidia icons */
+body:not(.materia-icons-off) .search-input-container::before { background: var(--mako-ico-search) center / 18px 18px no-repeat !important; -webkit-mask-image: none !important; mask-image: none !important; width: 18px !important; height: 18px !important; top: 50% !important; transform: translateY(-50%) !important; left: 6px !important; image-rendering: pixelated; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="search"] .clickable-icon:has(svg.lucide-sliders-horizontal) svg,
+body:not(.materia-icons-off) .suggestion-container .clickable-icon:has(svg.lucide-info) svg,
+body:not(.materia-icons-off) .suggestion-container .clickable-icon:has(svg.lucide-x) svg { display: none !important; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="search"] .clickable-icon:has(svg.lucide-sliders-horizontal)::after { content: ""; display: block; width: 18px; height: 18px; background: var(--mako-ico-settings) center / 18px 18px no-repeat; image-rendering: pixelated; }
+body:not(.materia-icons-off) .suggestion-container .clickable-icon:has(svg.lucide-info)::after { content: ""; display: block; width: 18px; height: 18px; background: var(--mako-ico-help) center / 18px 18px no-repeat; image-rendering: pixelated; }
+body:not(.materia-icons-off) .suggestion-container .clickable-icon:has(svg.lucide-x)::after { content: ""; display: block; width: 18px; height: 18px; background: var(--mako-ico-close) center / 18px 18px no-repeat; image-rendering: pixelated; }
+
+/* Right sidebar: restore Search button icon in Outline/Tags/Backlinks + tighten Tags/All-Properties rows + Dissidia icons */
+body:not(.materia-icons-off) :where(.nav-action-button)::after { background-image: var(--mako-ico-orb-gold); }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-folder-tree)::after,
+body:not(.materia-icons-off) .nav-action-button[aria-label*="nested" i]::after { background-image: var(--mako-ico-graph) !important; }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-search)::after,
+body:not(.materia-icons-off) .nav-action-button[aria-label*="Search" i]::after,
+body:not(.materia-icons-off) .nav-action-button[aria-label*="filter" i]::after { background-image: var(--mako-ico-search) !important; }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-file-text)::after { background-image: var(--mako-ico-file) !important; }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-chevrons-down-up)::after,
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-chevrons-up-down)::after { background-image: var(--mako-ico-collapse-all) !important; }
+.workspace-leaf-content[data-type="tag"] .tree-item-self,
+.workspace-leaf-content[data-type="all-properties"] .tree-item-self,
+.workspace-leaf-content[data-type="outline"] .tree-item-self { padding: 2px 8px 2px 12px !important; padding-inline-start: 12px !important; gap: 6px !important; min-height: 0 !important; line-height: 0.72 !important; }
+.workspace-leaf-content[data-type="all-properties"] .tree-item-icon { position: static !important; width: 18px !important; height: 18px !important; flex-shrink: 0 !important; margin: 0 6px 0 0 !important; margin-inline: 0 6px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+.tree-item-flair { line-height: 0.72 !important; padding: 1px 4px !important; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="all-properties"] .tree-item-icon svg { display: none !important; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="all-properties"] .tree-item-icon::after { content: ""; display: inline-block; width: 18px; height: 18px; background: var(--mako-ico-file) center / 18px 18px no-repeat; image-rendering: pixelated; }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="all-properties"] .tree-item-icon:has(svg.lucide-tags)::after { background-image: var(--mako-ico-tag); }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="all-properties"] .tree-item-icon:has(svg.lucide-list)::after { background-image: var(--mako-ico-list); }
+body:not(.materia-icons-off) .workspace-leaf-content[data-type="all-properties"] .tree-item-icon:has(svg.lucide-file-question)::after { background-image: var(--mako-ico-help); }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-list-collapse)::after,
+body:not(.materia-icons-off) .nav-action-button[aria-label*="Collapse" i]::after { background-image: var(--mako-ico-collapse-all) !important; }
+body:not(.materia-icons-off) .nav-action-button:has(svg.lucide-align-left)::after,
+body:not(.materia-icons-off) .nav-action-button[aria-label*="context" i]::after { background-image: var(--mako-ico-list) !important; }
+.backlink-pane .tree-item-self, .outgoing-link-pane .tree-item-self, .search-empty-state { padding: 3px 8px !important; margin: 0 !important; line-height: 0.72 !important; }
+.workspace-leaf-content[data-type="backlink"] .search-result-container, .workspace-leaf-content[data-type="outgoing-link"] .search-result-container { padding: 4px 6px !important; }
