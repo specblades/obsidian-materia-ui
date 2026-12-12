@@ -1333,6 +1333,11 @@ input[type="checkbox"].task-list-item-checkbox {
   top: -11px !important;
   margin: 0 !important;
 }
+/* Keep list & task fold arrows cleanly to the left of bullets/Materia checkboxes without shifting text */
+.markdown-source-view.mod-cm6 .HyperMD-list-line .cm-fold-indicator .collapse-indicator,
+.markdown-rendered .list-collapse-indicator {
+  transform: translateX(-20px) !important;
+}
 .cm-widgetBuffer { height: 0 !important; max-height: 0 !important; }
 .markdown-source-view.mod-cm6 .HyperMD-list-line,
 .markdown-rendered ul li,
